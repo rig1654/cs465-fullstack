@@ -97,7 +97,7 @@ const tripsUpdateTrip = async(req, res) => {
     if(!q) {
         return res
             .status(400)
-            .json(err);
+            .json({ message: 'Trip not found'});
     } else {
         return res
             .status(201)
