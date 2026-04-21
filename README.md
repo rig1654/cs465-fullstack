@@ -1,2 +1,23 @@
-# cs465-fullstack
 CS-465 Full Stack Development with MEAN
+
+**Architecture**
+
+  The Travlr Getaways application uses three distinct approaches to frontend development, each serving a unique purpose. The customer-facing website is built with Express and Handlebars templating, which renders HTML on the server side and sends complete pages to the browser. This approach is simple and effective for public-facing content that does not require frequent updates or user interaction. JavaScript is used both server-side via Node.js and client-side to manage dynamic behavior. The Angular Single-Page Application takes a different approach. Instead of the server rendering pages, Angular handles all rendering within the browser. The page loads once and updates dynamically as the user interacts with it, making the admin interface more responsive compared to a traditional server-rendered site.
+
+  The backend uses MongoDB, a NoSQL database, because it stores data in a document-based format that maps naturally to JSON. Since the application exchanges data between the frontend and backend as JSON objects, MongoDB fits perfectly. There is no need to convert between a relational table structure and the JSON format used throughout the application. MongoDB also provides flexibility in the data structure, which is helpful during development when the schema may change.
+
+**Functionality**
+
+JSON (JavaScript Object Notation) is a lightweight data format used to represent structured data as key-value pairs. While JavaScript is a full programming language capable of handling logic, control flow, and object manipulation, JSON is purely a data format with no executable code. JSON connects the frontend and backend by serving as the common language for data exchange. The Express API returns JSON responses, the Angular service consumes those responses, and Mongoose maps JSON data to and from MongoDB documents.
+
+Throughout development, several refactorings took place. In Module 3, static HTML trip listings were replaced with a Handlebars template loop driven by JSON data. This change reduced over 120 lines of hardcoded HTML to a small, reusable template. In Module 6, the trip card rendering logic was moved out of the trip listing component into a separate trip card component, following the Separation of Concerns principle. This allowed the trip card to be reused throughout the application and made each component easier to maintain. The trip data service was also refactored to centralize all API communication, meaning changes to API endpoints now only need to be made in a single file rather than across multiple components.
+
+**Testing**
+
+Testing a full stack application involves verifying that each layer communicates properly with the others. API endpoints were tested using Postman, which allows HTTP requests of any method such as GET, POST, PUT, and DELETE to be sent directly to the backend without a frontend interface. This method ensured that each endpoint was returning the correct status codes and data before the Angular frontend was integrated. HTTP methods refer to the verbs used to interact with the API. GET retrieves data, POST creates new records, PUT updates existing records, and DELETE removes records. Endpoints are the specific URLs that the API exposes for each of these operations.
+Introducing JWT authentication added complexity to the testing process. Protected endpoints now require a valid bearer token in the Authorization header, meaning each test of a protected endpoint must first authenticate to obtain a token. In Postman, this was handled by first hitting the login endpoint to receive a fresh token and then adding that token to the Authorization tab for subsequent requests. Automated testing would require managing token lifecycle, handling token expiration, and ensuring test credentials are available in the test environment. All of this adds overhead to the testing strategy.
+
+**Reflection**
+
+This course provided hands-on experience in building a complete full stack web application, covering every layer of the MEAN stack. The skills developed—server-side development with Node.js and Express, database design with MongoDB and Mongoose, RESTful API design, Angular SPA development, and security implementation with JWT authentication—are directly applicable to real-world software development roles. Completing each module deepened my understanding of how individual technologies work and how they fit together in a production environment. Learning how to structure a full stack application, manage data across multiple layers, and secure API endpoints has made me a stronger and more well-rounded candidate for software development positions.
+
